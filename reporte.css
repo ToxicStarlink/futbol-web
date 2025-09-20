@@ -1,0 +1,170 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6bd5ff, #00d358); /* Fondo degradado celeste a azul */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efecto de luz tenue en movimiento */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 50%);
+    animation: moverLuz 10s infinite linear;
+    z-index: 1;
+}
+
+@keyframes moverLuz {
+    0% { transform: translate(-50%, -50%); }
+    50% { transform: translate(50%, 50%); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+/* Barra superior */
+.barra-superior {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between; /* Separar el logo y las opciones */
+    align-items: center;
+    padding: 0 0px; /* Espacio a los lados */
+    z-index: 2;
+}
+
+/* Logo de Pixelo en la barra */
+.logo-pixelo img {
+    width: 160px; /* Tamaño pequeño del logo (ajusta según sea necesario) */
+    height: auto; /* Mantener la proporción */
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logo-pixelo img:hover {
+    opacity: 0.8; /* Efecto al pasar el mouse */
+}
+
+/* Opciones de la barra (lado derecho) */
+.opciones-barra {
+    display: flex;
+    gap: 26px; /* Espacio entre "Perfil" y la lupa */
+}
+
+.opcion-lupa, .opcion-perfil {
+    color: white;
+    text-decoration: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.opcion-lupa:hover, .opcion-perfil:hover {
+    opacity: 0.8;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 70px; /* Para evitar que el contenido se solape con la barra */
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cuadro blanco */
+.cuadro-blanco {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+/* Aviso importante */
+.aviso {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 15px;
+}
+
+/* Publicación reportada */
+.publicacion-reportada {
+    border: 2px dashed #1E90FF;
+    padding: 20px;
+    font-size: 18px;
+    color: black;
+    margin-bottom: 15px;
+}
+
+/* Motivo de reporte */
+.motivo-texto {
+    font-size: 16px;
+    color: black;
+    margin-bottom: 10px;
+}
+
+/* Área de texto */
+textarea {
+    width: 100%;
+    height: 100px;
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+}
+
+/* Botón de reporte */
+#btn-enviar-reporte {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #1E90FF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Botón de cancelar */
+#btn-cancelar {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #1E90FF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#btn-cancelar {
+    background-color: #1E90FF;
+}
+
+#btn-enviar-reporte:hover {
+    background-color: #0077B6;
+}
+
+

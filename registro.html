@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="registro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor principal -->
+    <div class="contenedor">
+        <!-- Cuadro blanco redondeado -->
+        <div class="cuadro-blanco">
+            <!-- Título -->
+            <h1 class="titulo">Registro</h1>
+
+            <!-- Formulario -->
+            <form id="formulario-registro" action="registro.php" method="POST" enctype="multipart/form-data">
+                <!-- Campo de Nombre -->
+                <div class="campo">
+                    <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+                    <p class="aviso" id="aviso-nombre">Ingresa tu nombre.</p>
+                </div>
+
+                <!-- Campo de Apellido -->
+                <div class="campo">
+                    <input type="text" id="apellido" name="apellido" placeholder="Apellido" required>
+                    <p class="aviso" id="aviso-apellido">Ingresa tu apellido.</p>
+                </div>
+                
+                <!-- Campo de Usuario -->
+                <div class="campo">
+                    <input type="text" id="usuario" name="usuario" placeholder="Usuario" required>
+                    <p class="aviso" id="aviso-usuario">Ingresa tu usuario.</p>
+                </div>
+
+                <!-- Campo de Cumpleaños -->
+                <div class="campo">
+                    <input type="date" id="cumpleanos" name="cumpleanos" required>
+                    <p class="aviso" id="aviso-cumpleanos">Selecciona tu fecha de nacimiento.</p>
+                </div>
+
+                <!-- Campo de Teléfono -->
+                <div class="campo">
+                    <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required>
+                    <p class="aviso" id="aviso-telefono">Ingresa tu número de teléfono.</p>
+                </div>
+
+                <!-- Campo de Correo -->
+                <div class="campo">
+                    <input type="email" id="correo" name="correo" placeholder="Correo Electrónico" required>
+                    <p class="aviso" id="aviso-correo">El correo debe contener "@".</p>
+                </div>
+
+                <!-- Campo de Contraseña -->
+                <div class="campo">
+                    <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required>
+                    <p class="aviso" id="aviso-contrasena">La contraseña debe tener al menos 6 caracteres.</p>
+                </div>
+                
+                <!-- Campo de Fotografía con Emoji -->
+                <div class="campo">
+                    <!-- Emoji grande centrado como botón -->
+                    <label for="fotografia" class="emoji-foto" title="Sube tu fotografía">📸</label>
+                    <input type="file" id="fotografia" name="fotografia" accept="image/*" required style="display: none;">
+                    <p class="aviso" id="aviso-fotografia">Sube una fotografía.</p>
+                </div>
+
+                <!-- Botón de Registrarse -->
+                <button type="submit" class="btn-enviar">Registrarse</button>
+            
+                <!-- Nuevo botón de Cancelar -->
+                <button type="button" class="btn-cancelar" onclick="window.location.href='inicio.html'">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="registro.js"></script> <!-- Asegúrate de que la ruta sea correcta -->
+</body>
+</html>

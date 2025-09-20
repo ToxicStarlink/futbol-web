@@ -1,0 +1,143 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6bd5ff, #00d358);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 50%);
+    animation: moverLuz 10s infinite linear;
+    z-index: 1;
+}
+
+@keyframes moverLuz {
+    0% { transform: translate(-50%, -50%); }
+    50% { transform: translate(50%, 50%); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+/* Barra superior */
+.barra-superior {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0px;
+    z-index: 2;
+}
+
+.logo-pixelo img {
+    width: 160px;
+    height: auto;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logo-pixelo img:hover {
+    opacity: 0.8;
+}
+
+.opciones-barra {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+.foto-perfil-barra {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    transition: transform 0.2s ease;
+}
+
+.foto-perfil-barra:hover {
+    transform: scale(1.1);
+}
+
+.opcion-chat,
+.opcion-lupa {
+    font-size: 26px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.opcion-chat:hover,
+.opcion-lupa:hover {
+    opacity: 0.8;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 70px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cuadro blanco redondeado */
+.cuadro-blanco {
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Foto de perfil */
+.foto-perfil img {
+    width: 200px; /* AUMENTADO: Tamaño de imagen más grande */
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+/* Información del usuario centrada */
+.info-usuario-centrada {
+    text-align: center;
+    font-size: 16px;
+    color: #333;
+}
+
+.info-usuario-centrada p {
+    margin: 10px 0;
+}
+
+/* Cuadro blanco inferior para publicaciones */
+.cuadro-publicaciones-usuario {
+    background-color: white;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 600px;
+    height: 300px; /* Espacio reservado para publicaciones futuras */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}

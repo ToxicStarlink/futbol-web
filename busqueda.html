@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busqueda</title>
+    <link rel="stylesheet" href="busqueda.css"> <!-- Asegúrate de que la ruta sea correcta -->
+</head>
+<body>
+    <!-- Barra superior -->
+    <header class="barra-superior">
+                <!-- Logo de Pixelo (lado izquierdo) -->
+                <a href="pixelo.php" class="logo-pixelo">
+                    <img src="pixelo.png" alt="Logo de Pixelo">
+                </a>
+                <div class="opciones-barra">
+                    <a href="perfil.html" class="opcion-perfil">
+                        <img src="foto-perfil.jpg" alt="Perfil" class="foto-perfil-barra">
+                    </a>
+                    <a href="chat.html" class="opcion-chat" title="Chat">💬</a>
+                    <a href="busqueda.html" class="opcion-lupa" title="Buscar">🔍</a>
+                </div>                
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="contenedor">
+        <!-- Barra de búsqueda -->
+        <div class="barra-busqueda">
+            <input type="text" id="campo-busqueda" placeholder="Buscar en Pixelo...">
+            <button id="btn-buscar">Buscar</button>
+        </div>
+    </div>
+
+    <script src="busqueda.js"></script> <!-- Asegúrate de que la ruta sea correcta -->
+    <script src="pixelo.js"></script> <!-- Asegúrate de que la ruta sea correcta -->
+</body>
+</html>

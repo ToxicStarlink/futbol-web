@@ -1,0 +1,228 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Fondo degradado */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #05c570, #00d4ff);
+    background-size: 300% 300%;
+    animation: gradientAnimation 10s ease infinite;
+    color: white;
+}
+
+/* Animación del fondo */
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    width: 80%;
+    max-width: 1200px;
+    height: 80vh;
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Barra lateral */
+.sidebar {
+    width: 30%;
+    background: rgba(42, 42, 42, 0.9);
+    padding: 20px;
+}
+
+.sidebar h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+#contact-list {
+    list-style: none;
+}
+
+.contact {
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    background: rgba(58, 58, 58, 0.8);
+    transition: background 0.3s ease;
+}
+
+.contact:hover, .contact.active {
+    background: #05c570;
+}
+
+/* Ventana de chat */
+.chat-window {
+    width: 70%;
+    background: rgba(30, 30, 30, 0.9);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado del chat */
+.chat-header {
+    padding: 20px;
+    background: #05c570;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Botón de llamada */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: white;
+}
+
+/* Área de mensajes */
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 60%;
+}
+
+.received {
+    background: rgba(58, 58, 58, 0.8);
+    align-self: flex-start;
+}
+
+.sent {
+    background: #05c570;
+    align-self: flex-end;
+}
+
+/* Pie del chat */
+.chat-footer {
+    display: flex;
+    padding: 20px;
+    background: rgba(42, 42, 42, 0.9);
+}
+
+#message-input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    margin-right: 10px;
+}
+
+#send-btn {
+    padding: 10px 15px;
+    background: #05c570;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.barra-superior {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 10;
+}
+
+.logo-pixelo img {
+    width: 160px;
+    height: auto;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logo-pixelo img:hover {
+    opacity: 0.8;
+}
+
+.opciones-barra {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.foto-perfil-barra {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    transition: transform 0.2s ease;
+}
+
+.foto-perfil-barra:hover {
+    transform: scale(1.1);
+}
+
+.opcion-chat, .opcion-lupa {
+    font-size: 26px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.opcion-chat:hover, .opcion-lupa:hover {
+    opacity: 0.8;
+}
+
+/* Ajusta el espacio del contenido principal por la barra */
+.container {
+    margin-top: 60px;
+}
+

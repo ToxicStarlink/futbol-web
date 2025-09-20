@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="sesion.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor principal -->
+    <div class="contenedor">
+        <!-- Cuadro blanco redondeado -->
+        <div class="cuadro-blanco">
+            <!-- Título -->
+            <h1 class="titulo">Inicio de Sesión</h1>
+
+            <!-- Formulario -->
+            <form id="formulario-sesion">
+                <!-- Campo de correo -->
+                <div class="campo">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="Ej: usuario@dominio.com" required>
+                </div>
+
+                <!-- Campo de contraseña -->
+                <div class="campo">
+                    <label for="contrasena">Contraseña:</label>
+                    <div class="contenedor-contrasena">
+                        <input type="password" id="contrasena" name="contrasena" placeholder="Ingresa tu contraseña" required>
+                        <span class="ojo-contrasena" id="ojo-contrasena">👁️</span>
+                    </div>
+                </div>
+
+                <!-- Aviso de correo válido -->
+                <p class="aviso" id="aviso-correo">El correo debe contener "@".</p>
+
+                <!-- Botón de enviar -->
+                <button type="submit" class="btn-enviar">Iniciar Sesión</button>
+
+                <!-- Nuevo botón de Cancelar -->
+                <button type="button" class="btn-cancelar" onclick="window.location.href='inicio.html'">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="sesion.js"></script> <!-- Asegúrate de que la ruta sea correcta -->
+</body>
+</html>

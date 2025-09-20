@@ -1,0 +1,151 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6bd5ff, #00d358); /* Fondo degradado celeste a azul */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden; /* Para evitar desbordamiento del efecto de luz */
+    position: relative;
+}
+
+/* Efecto de luz tenue con movimiento */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 50%);
+    animation: moverLuz 10s infinite linear;
+    z-index: 1;
+}
+
+@keyframes moverLuz {
+    0% {
+        transform: translate(-50%, -50%);
+    }
+    50% {
+        transform: translate(50%, 50%);
+    }
+    100% {
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Barra superior */
+.barra-superior {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between; /* Separar el logo y las opciones */
+    align-items: center;
+    padding: 0 0px; /* Espacio a los lados */
+    z-index: 2;
+}
+
+/* Logo de Pixelo en la barra */
+.logo-pixelo img {
+    width: 160px; /* Tamaño pequeño del logo (ajusta según sea necesario) */
+    height: auto; /* Mantener la proporción */
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logo-pixelo img:hover {
+    opacity: 0.8; /* Efecto al pasar el mouse */
+}
+
+/* Opciones de la barra (lado derecho) */
+.opciones-barra {
+    display: flex;
+    gap: 26px; /* Espacio entre "Perfil" y la lupa */
+}
+
+.opcion-lupa, .opcion-perfil {
+    color: white;
+    text-decoration: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.opcion-lupa:hover, .opcion-perfil:hover {
+    opacity: 0.8;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 70px; /* Para evitar que el contenido se solape con la barra */
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Barra de búsqueda */
+.barra-busqueda {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+.barra-busqueda input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px; /* Bordes redondeados */
+    font-size: 16px;
+    outline: none;
+}
+
+.barra-busqueda button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px; /* Bordes redondeados */
+    background-color: #1E90FF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.barra-busqueda button:hover {
+    background-color: #0077B6;
+}
+
+.foto-perfil-barra {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    transition: transform 0.2s ease;
+}
+
+.foto-perfil-barra:hover {
+    transform: scale(1.1);
+}
+
+.opcion-chat,
+.opcion-lupa {
+    font-size: 26px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.opcion-chat:hover,
+.opcion-lupa:hover {
+    opacity: 0.8;
+}

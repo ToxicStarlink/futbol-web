@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messenger</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Barra superior Pixelo -->
+<header class="barra-superior">
+    <!-- Logo Pixelo -->
+    <a href="pixelo.html" class="logo-pixelo">
+        <img src="pixelo.png" alt="Logo de Pixelo">
+    </a>
+
+    <!-- Íconos de navegación -->
+    <div class="opciones-barra">
+        <a href="perfil.html" class="opcion-perfil">
+            <img src="foto-perfil.jpg" alt="Perfil" class="foto-perfil-barra">
+        </a>
+        <a href="chat.html" class="opcion-chat" title="Chat">💬</a>
+        <a href="busqueda.html" class="opcion-lupa" title="Buscar">🔍</a>
+    </div>
+</header>
+    <div class="container">
+        <!-- Barra lateral con contactos -->
+        <aside class="sidebar">
+            <h2>Contactos</h2>
+            <ul id="contact-list">
+                <li class="contact active">Usuario 1</li>
+                <li class="contact">Usuario 2</li>
+                <li class="contact">Usuario 3</li>
+            </ul>
+        </aside>
+
+        <!-- Ventana de chat -->
+        <section class="chat-window">
+            <header class="chat-header">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40" alt="Foto de perfil" class="avatar">
+                    <h3>Usuario 1</h3>
+                </div>
+                <div class="actions">
+                    <button id="call-btn" class="icon-btn">📞</button>
+                </div>
+            </header>
+
+            <!-- Mensajes -->
+            <div id="messages" class="messages">
+                <div class="message received">Hola, ¿cómo estás?</div>
+                <div class="message sent">¡Hola! Todo bien, ¿y tú?</div>
+            </div>
+
+            <!-- Campo de entrada de mensajes -->
+            <footer class="chat-footer">
+                <input type="text" id="message-input" placeholder="Escribe un mensaje...">
+                <button id="send-btn">➤</button>
+            </footer>
+        </section>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

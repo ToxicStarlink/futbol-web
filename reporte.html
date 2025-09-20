@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Publicación</title>
+    <link rel="stylesheet" href="reporte.css">
+</head>
+<body>
+    <!-- Barra superior -->
+    <header class="barra-superior">
+        <a href="pixelo.php" class="logo-pixelo">
+            <img src="pixelo.png" alt="Logo de Pixelo">
+        </a>
+        <div class="opciones-barra">
+            <a href="perfil.html" class="opcion-perfil">Perfil</a>
+            <a href="busqueda.html" class="opcion-lupa">🔍</a>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="contenedor">
+        <div class="cuadro-blanco">
+            <h1>Reportar Publicación</h1>
+            <p class="aviso">Este proceso es serio. Si detectamos que este reporte es legítimo, tomaremos medidas contra la publicación y el usuario infractor. No abuses de esta función.</p>
+
+            <!-- Publicación a reportar -->
+            <div class="publicacion-reportada" id="contenido-publicacion"></div>
+
+            <!-- Formulario del reporte -->
+            <form action="reporte.php" method="POST">
+                <input type="hidden" name="id_publicacion" id="id_publicacion">
+                <p class="motivo-texto">Escribe el motivo de tu reporte:</p>
+                <textarea name="motivo" placeholder="Escribe aquí..." required></textarea>
+
+                <!-- Botones -->
+                <div class="botones">
+                    <button type="submit" id="btn-enviar-reporte">Generar Reporte</button>
+                    <button type="button" id="btn-cancelar">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const contenido = localStorage.getItem('reporte_texto') || '';
+            const imagen = localStorage.getItem('reporte_imagen') || '';
+
+            // Coloca el ID en el input oculto
+            if (id) {
+                document.getElementById('id_publicacion').value = id;
+            } else {
+                alert("No se ha recibido ID de publicación");
+                window.location.href = "pixelo.php";
+            }
+
+            // Mostrar el contenido de la publicación reportada (texto e imagen)
+            const contenedor = document.getElementById("contenido-publicacion");
+
+            if (contenido) {
+                const p = document.createElement("p");
+                p.textContent = contenido;
+                contenedor.appendChild(p);
+            }
+
+            if (imagen) {
+                const img = document.createElement("img");
+                img.src = imagen;
+                img.style.maxWidth = "100%";
+                img.style.marginTop = "10px";
+                contenedor.appendChild(img);
+            }
+        });
+
+        document.getElementById("btn-cancelar").addEventListener("click", () => {
+            window.location.href = "pixelo.php";
+        });
+    </script>
+</body>
+</html>

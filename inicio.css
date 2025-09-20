@@ -1,0 +1,97 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: 
+        url('tierra.png') no-repeat center center / cover, /* Imagen de fondo */
+        linear-gradient(135deg, rgba(107, 213, 255, 0.8), rgba(0, 211, 88, 0.8)); /* Degradado semitransparente */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efecto de luz tenue con movimiento */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 50%);
+    animation: moverLuz 10s infinite linear;
+    z-index: 1;
+}
+
+@keyframes moverLuz {
+    0% {
+        transform: translate(-50%, -50%);
+    }
+    50% {
+        transform: translate(50%, 50%);
+    }
+    100% {
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Logo de Pixelo */
+.logo-pixelo {
+    width: 600px; /* Tamaño grande del logo */
+    margin-bottom: 10px; /* Espacio entre el logo y el cuadro blanco */
+    z-index: 2; /* Para que esté por encima del efecto de luz */
+}
+
+/* Contenedor principal */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 2; /* Para que esté por encima del efecto de luz */
+    margin-top: -360px; /* Mueve el cuadro 30px hacia arriba */
+}
+
+/* Cuadro blanco redondeado */
+.cuadro-blanco {
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 2; /* Para que esté por encima del efecto de luz */
+}
+
+/* Mensaje de Bienvenido */
+.mensaje-bienvenido {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px; /* más pequeño porque esta fuente es densa */
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Botones de opciones */
+.btn-opcion {
+    display: block;
+    width: 200px;
+    padding: 10px;
+    margin: 10px auto;
+    border: none;
+    border-radius: 5px;
+    background-color: #1E90FF; /* Azul */
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
+}
+
+.btn-opcion:hover {
+    background-color: #0077B6; /* Azul más oscuro al pasar el mouse */
+}
